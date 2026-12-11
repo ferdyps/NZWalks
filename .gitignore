@@ -1,0 +1,17 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Build output
+bin/
+obj/
+
+# IDE
+.idea/
+
+# Operating System
+Thumbs.db
+.DS_Store
+
+CLAUDE.md

@@ -1,0 +1,16 @@
+﻿using NZWalks.API.Models.Domain;
+
+namespace NZWalks.API.Repositories
+{
+    public interface IRegionRepository
+    {
+        Task<List<Region>> GetAllAsync();
+
+        Task<Region?> GetByIdAsync(Guid id);
+        Task<Region> CreateAync(Region region);
+
+        Task<Region?> UpdateAync(Guid id,Region region);
+        Task<Region?> DeleteAync(Guid id);
+
+    }
+}
