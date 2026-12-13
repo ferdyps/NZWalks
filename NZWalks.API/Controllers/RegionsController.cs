@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using NZWalks.API.CustomActionFilters;
 using NZWalks.API.Data;
 using NZWalks.API.Models.Domain;
 using NZWalks.API.Models.Dtos;
@@ -47,10 +48,9 @@ namespace NZWalks.API.Controllers
         }
 
         [HttpPost]
+        [ValidateModel]
         public async Task<IActionResult> Create([FromBody] CreateRegionDto createRegionDto)
         {
-            if (!ModelState.IsValid) return BadRequest(ModelState);
-
             var regionDomain = mapper.Map<Region>(createRegionDto);
 
             await regionRepository.CreateAync(regionDomain);
@@ -62,10 +62,9 @@ namespace NZWalks.API.Controllers
 
         [HttpPut]
         [Route("{id:Guid}")]
+        [ValidateModel]
         public async Task<IActionResult> Update([FromRoute] Guid id, [FromBody] UpdateRegionDto updateRegionDto)
         {
-            if (!ModelState.IsValid) return BadRequest(ModelState);
-
             var regionDomain = mapper.Map<Region>(updateRegionDto);
 
             regionDomain = await regionRepository.UpdateAync(id, regionDomain);

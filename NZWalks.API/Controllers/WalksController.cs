@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using NZWalks.API.CustomActionFilters;
 using NZWalks.API.Models.Domain;
 using NZWalks.API.Models.Dtos.Walks;
 using NZWalks.API.Repositories;
@@ -21,9 +22,9 @@ namespace NZWalks.API.Controllers
         }
 
         [HttpPost]
+        [ValidateModel]
         public async Task<IActionResult> Create([FromBody] CreateWalkDto createWalksDto)
         {
-            if (!ModelState.IsValid) return BadRequest(ModelState);
 
             var walkDomain = mapper.Map<Walk>(createWalksDto);
             
@@ -56,10 +57,9 @@ namespace NZWalks.API.Controllers
 
         [HttpPut]
         [Route("{id:Guid}")]
+        [ValidateModel]
         public async Task<IActionResult> Update([FromRoute] Guid id, [FromBody] UpdateWalkDto updateWalkDto)
         {
-            if (!ModelState.IsValid) return BadRequest(ModelState);
-
             var walkDomain = mapper.Map<Walk>(updateWalkDto);
             walkDomain =await walkRepository.UpdateAsync(id, walkDomain);
             if (walkDomain == null) return NotFound();
