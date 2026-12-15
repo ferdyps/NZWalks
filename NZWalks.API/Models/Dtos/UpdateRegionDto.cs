@@ -12,6 +12,6 @@ namespace NZWalks.API.Models.Dtos
         [Required]
         [MaxLength(100, ErrorMessage = "Name must be at most 100 characters long")]
         public string Name { get; set; }
-        public string RegionImageUrl { get; set; }
+        public string? RegionImageUrl { get; set; }
     }
 }

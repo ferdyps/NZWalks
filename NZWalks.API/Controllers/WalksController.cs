@@ -36,9 +36,9 @@ namespace NZWalks.API.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetAll()
+        public async Task<IActionResult> GetAll([FromQuery] string? filterOn, [FromQuery] string? filterQuery, [FromQuery] string? sortBy, [FromQuery] bool? isAscending)
         {
-            var walksDomain = await walkRepository.GetAllAsync();
+            var walksDomain = await walkRepository.GetAllAsync(filterOn: filterOn, filterQuery: filterQuery, sortBy: sortBy, isAscending: isAscending ?? true);
             var walkDto = mapper.Map<List<WalkDto>>(walksDomain);
             return Ok(walkDto);
         }
