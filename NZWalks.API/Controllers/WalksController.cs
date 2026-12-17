@@ -1,5 +1,4 @@
 ﻿using AutoMapper;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using NZWalks.API.CustomActionFilters;
 using NZWalks.API.Models.Domain;
@@ -27,7 +26,7 @@ namespace NZWalks.API.Controllers
         {
 
             var walkDomain = mapper.Map<Walk>(createWalksDto);
-            
+
             await walkRepository.CreateAsync(walkDomain);
 
             var regionDto = mapper.Map<WalkDto>(walkDomain);
@@ -36,9 +35,16 @@ namespace NZWalks.API.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetAll([FromQuery] string? filterOn, [FromQuery] string? filterQuery, [FromQuery] string? sortBy, [FromQuery] bool? isAscending)
+        public async Task<IActionResult> GetAll(
+            [FromQuery] string? filterOn,
+            [FromQuery] string? filterQuery,
+            [FromQuery] string? sortBy,
+            [FromQuery] bool? isAscending,
+            [FromQuery] int? pageNumber = 1,
+            [FromQuery] int? pageSize = 100
+            )
         {
-            var walksDomain = await walkRepository.GetAllAsync(filterOn: filterOn, filterQuery: filterQuery, sortBy: sortBy, isAscending: isAscending ?? true);
+            var walksDomain = await walkRepository.GetAllAsync(filterOn, filterQuery, sortBy, isAscending ?? true, pageNumber ?? 1, pageSize ?? 100);
             var walkDto = mapper.Map<List<WalkDto>>(walksDomain);
             return Ok(walkDto);
         }
@@ -48,9 +54,9 @@ namespace NZWalks.API.Controllers
         public async Task<IActionResult> GetById([FromRoute] Guid id)
         {
             var walkDomain = await walkRepository.GetByIdAsync(id);
-            
+
             if (walkDomain == null) return NotFound();
-            
+
             var walkDto = mapper.Map<WalkDto>(walkDomain);
             return Ok(walkDto);
         }
@@ -61,7 +67,7 @@ namespace NZWalks.API.Controllers
         public async Task<IActionResult> Update([FromRoute] Guid id, [FromBody] UpdateWalkDto updateWalkDto)
         {
             var walkDomain = mapper.Map<Walk>(updateWalkDto);
-            walkDomain =await walkRepository.UpdateAsync(id, walkDomain);
+            walkDomain = await walkRepository.UpdateAsync(id, walkDomain);
             if (walkDomain == null) return NotFound();
             var walkDto = mapper.Map<WalkDto>(walkDomain);
             return Ok(walkDto);
